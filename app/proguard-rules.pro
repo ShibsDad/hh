@@ -1,0 +1,1 @@
+# Keep Stockfish overlay classes

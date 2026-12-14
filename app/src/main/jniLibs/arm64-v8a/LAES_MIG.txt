@@ -1,0 +1,5 @@
+Placer Stockfish Android ARM64-binæren her omdøbt til:
+libstockfish.so
+
+(Hentes fra official-stockfish/Stockfish Releases på GitHub: stockfish-android-armv8.tar -> omdøb binæren til libstockfish.so).
+Hvis du bygger via GitHub Actions (.github/workflows/build-apk.yml), hentes og pakkes den automatisk under bygget!

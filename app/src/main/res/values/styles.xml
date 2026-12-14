@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.StockfishOverlay" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#DC2626</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="android:windowBackground">#18181B</item>
+    </style>
+</resources>
