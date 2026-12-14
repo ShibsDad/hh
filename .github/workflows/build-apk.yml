@@ -25,7 +25,12 @@ jobs:
       - name: Download Stockfish Android ARM64 binary
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          curl -L -o sf-android.tar https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-android-armv8.tar
+          URL=$(curl -s -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            https://api.github.com/repos/official-stockfish/Stockfish/releases/latest \
+            | grep -oE '"browser_download_url": *"[^"]*android[^"]*arm[^"]*\.tar"' \
+            | head -n 1 | cut -d '"' -f 4)
+          echo "Downloading: $URL"
+          curl -fL -o sf-android.tar "$URL"
           tar -xf sf-android.tar
           SF_BIN=$(find . -type f -name "stockfish*" ! -name "*.tar" | head -n 1)
           cp "$SF_BIN" app/src/main/jniLibs/arm64-v8a/libstockfish.so
